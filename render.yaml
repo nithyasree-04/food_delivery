@@ -90,11 +90,12 @@ services:
     startCommand: python app.py
 
   # =========================
-  # PAYMENT SERVICE (Java as worker)
+  # PAYMENT SERVICE (Java via Node.js env)
   # =========================
-  - type: worker
+  - type: web
     name: payment-service
-    env: shell
+    env: node
     plan: free
     rootDir: payment-service-java
+    buildCommand: javac PaymentService.java
     startCommand: java PaymentService
