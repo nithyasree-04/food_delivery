@@ -1,0 +1,101 @@
+services:
+  # =========================
+  # FRONTEND (Static Site)
+  # =========================
+  - type: web
+    name: foodexpress-frontend
+    env: static
+    staticPublishPath: frontend
+    buildCommand: ""
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # =========================
+  # API GATEWAY (Node.js)
+  # =========================
+  - type: web
+    name: api-gateway
+    env: node
+    plan: free
+    rootDir: api-gateway
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # RESTAURANT SERVICE
+  # =========================
+  - type: web
+    name: restaurant-service
+    env: node
+    plan: free
+    rootDir: restaurant-service
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # DELIVERY SERVICE
+  # =========================
+  - type: web
+    name: delivery-service
+    env: node
+    plan: free
+    rootDir: delivery-service
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # NOTIFICATION SERVICE
+  # =========================
+  - type: web
+    name: notification-service
+    env: node
+    plan: free
+    rootDir: notification-service
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # SERVICE BUS
+  # =========================
+  - type: web
+    name: service-bus
+    env: node
+    plan: free
+    rootDir: service-bus
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # LOAD BALANCER
+  # =========================
+  - type: web
+    name: load-balancer
+    env: node
+    plan: free
+    rootDir: load-balancer
+    buildCommand: npm install
+    startCommand: node index.js
+
+  # =========================
+  # ORDER SERVICE (PYTHON)
+  # =========================
+  - type: web
+    name: order-service
+    env: python
+    plan: free
+    rootDir: order-service-python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+
+  # =========================
+  # PAYMENT SERVICE (JAVA)
+  # =========================
+  - type: web
+    name: payment-service
+    env: java
+    plan: free
+    rootDir: payment-service-java
+    buildCommand: javac PaymentService.java
+    startCommand: java PaymentService

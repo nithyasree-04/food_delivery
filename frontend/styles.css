@@ -1,0 +1,293 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+.navbar {
+    background: #fc8019;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-right button {
+    margin-left: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.dark {
+    background: black;
+    color: white;
+}
+
+.hero {
+    background: #fc8019;
+    padding: 60px;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 300px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+.section {
+    padding: 30px;
+}
+
+.categories {
+    display: flex;
+    gap: 15px;
+}
+
+.cat {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #fc8019;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart {
+    background: white;
+    margin: 30px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.cart ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* =========================
+   PAYMENT PAGE STYLES
+   ========================= */
+
+.cart {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.cart h2 {
+    margin-top: 0;
+}
+
+.cart button {
+    background: #fc8019;
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cart button:hover {
+    opacity: 0.9;
+}
+
+.cart hr {
+    margin: 20px 0;
+}
+
+.cart p {
+    font-size: 14px;
+}
+
+/* =========================
+   AUTH (LOGIN / SIGNUP)
+   ========================= */
+
+.auth-container {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f5;
+}
+
+.auth-card {
+    background: white;
+    width: 360px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.auth-card h2 {
+    margin-bottom: 5px;
+}
+
+.auth-card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #fc8019;
+    border: none;
+    color: white;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-footer {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #fc8019;
+    text-decoration: none;
+}
+/* =========================
+   DASHBOARD LAYOUT
+   ========================= */
+
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    padding: 20px;
+    background: #fff;
+    border-right: 1px solid #eee;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.logout-btn {
+    margin-top: 30px;
+    padding: 10px;
+    border: 1px solid #fc8019;
+    background: white;
+    color: #fc8019;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.search {
+    width: 40%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.banner {
+    background: linear-gradient(90deg, #fc8019, #ff9a44);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.brands {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+}
+
+.brands div {
+    background: white;
+    padding: 15px;
+    border-radius: 50%;
+    min-width: 80px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.cart {
+    width: 280px;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #eee;
+}

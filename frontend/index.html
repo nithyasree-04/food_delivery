@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FoodExpress</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍔 FoodExpress</div>
+    <input class="search" placeholder="What would you like to eat?" />
+    <div class="nav-right" id="navAuth"></div>
+</header>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a>🏠 Home</a>
+        <a>🔍 Search</a>
+        <a>📦 Orders</a>
+        <a>🏷 Offers</a>
+        <a>👤 Profile</a>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+
+        <!-- BANNER -->
+        <div class="banner">
+            <h2>Order food & groceries</h2>
+            <p>Discover best restaurants near you</p>
+        </div>
+
+        <!-- POPULAR BRANDS -->
+        <section>
+            <h3>Popular Brands</h3>
+            <div class="brands">
+                <div>🍗 KFC</div>
+                <div>🍕 Pizza Hut</div>
+                <div>🥘 A2B</div>
+                <div>🍔 Burger King</div>
+                <div>🍚 Biryani Express</div>
+            </div>
+        </section>
+
+        <!-- FOOD ITEMS -->
+        <section>
+            <h3>Restaurants Near You</h3>
+            <div class="cards" id="foodCards"></div>
+        </section>
+
+    </main>
+
+    <!-- CART -->
+    <aside class="cart" id="cartSection" style="display:none">
+        <h3>Your Cart</h3>
+        <ul id="cartItems"></ul>
+        <p>Total: ₹<span id="total">0</span></p>
+        <button onclick="placeOrder()">Checkout</button>
+    </aside>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | FoodExpress</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍔 FoodExpress</div>
+</header>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p>Login to continue ordering</p>
+
+        <input id="email" type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p class="auth-footer">
+            New here?
+            <a href="signup.html">Create an account</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function login() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+        alert("No account found. Please sign up.");
+        return;
+    }
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

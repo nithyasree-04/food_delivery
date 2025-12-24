@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment | FoodExpress</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">🍔 FoodExpress</div>
+</header>
+
+<!-- PAYMENT CONTAINER -->
+<section class="cart" style="max-width:500px; margin:40px auto;">
+    <h2>Checkout & Payment</h2>
+
+    <p><strong>Order ID</strong></p>
+    <p id="orderIdText" style="word-break: break-all;"></p>
+
+    <hr>
+
+    <h3>Select Payment Method</h3>
+
+    <button style="width:100%; margin-bottom:10px;" onclick="pay()">
+        💳 Credit / Debit Card
+    </button>
+
+    <button style="width:100%; margin-bottom:10px;" onclick="pay()">
+        📱 UPI
+    </button>
+
+    <button style="width:100%;" onclick="pay()">
+        💵 Cash on Delivery
+    </button>
+
+    <div id="paymentResult" style="margin-top:15px; font-weight:bold;"></div>
+
+    <hr>
+
+    <button style="width:100%; margin-top:10px;" onclick="checkStatus()">
+        Check Order Status
+    </button>
+
+    <div id="statusResult" style="margin-top:10px;"></div>
+</section>
+
+<script>
+    // Load Order ID from localStorage
+    const orderId = localStorage.getItem("orderId");
+
+    if (!orderId) {
+        document.getElementById("orderIdText").innerText =
+            "No Order Found. Please place an order.";
+    } else {
+        document.getElementById("orderIdText").innerText = orderId;
+    }
+
+    function pay() {
+        document.getElementById("paymentResult").innerText =
+            "✅ Payment Successful (Mock)";
+    }
+
+    function checkStatus() {
+        if (!orderId) return;
+
+        fetch(`http://localhost:8080/order/status/${orderId}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("statusResult").innerText =
+                    "Order Status: " + data.status;
+            });
+    }
+</script>
+
+</body>
+</html>
