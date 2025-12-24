@@ -24,7 +24,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # RESTAURANT SERVICE
+  # RESTAURANT SERVICE (Node.js)
   # =========================
   - type: web
     name: restaurant-service
@@ -35,7 +35,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # DELIVERY SERVICE
+  # DELIVERY SERVICE (Node.js)
   # =========================
   - type: web
     name: delivery-service
@@ -46,7 +46,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # NOTIFICATION SERVICE
+  # NOTIFICATION SERVICE (Node.js)
   # =========================
   - type: web
     name: notification-service
@@ -57,7 +57,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # SERVICE BUS
+  # SERVICE BUS (Node.js)
   # =========================
   - type: web
     name: service-bus
@@ -68,7 +68,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # LOAD BALANCER
+  # LOAD BALANCER (Node.js)
   # =========================
   - type: web
     name: load-balancer
@@ -79,7 +79,7 @@ services:
     startCommand: node index.js
 
   # =========================
-  # ORDER SERVICE (PYTHON)
+  # ORDER SERVICE (Python)
   # =========================
   - type: web
     name: order-service
@@ -90,12 +90,11 @@ services:
     startCommand: python app.py
 
   # =========================
-  # PAYMENT SERVICE (JAVA)
+  # PAYMENT SERVICE (Java as worker)
   # =========================
-  - type: web
+  - type: worker
     name: payment-service
-    env: java
+    env: shell
     plan: free
     rootDir: payment-service-java
-    buildCommand: javac PaymentService.java
     startCommand: java PaymentService
